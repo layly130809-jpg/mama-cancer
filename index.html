@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cáncer de Mama - Información y Prevención</title>
+    <style>
+        /* ── Pantalla de presentación ── */
+        #pantalla-intro {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #e91e63, #c2185b, #880e4f);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 30px 20px;
+            text-align: center;
+            animation: desvanece 0.8s ease 3.8s forwards;
+        }
+
+        #pantalla-intro .lazo-grande {
+            font-size: 4em;
+            animation: latido 1s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        #pantalla-intro .linea {
+            color: white;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        #pantalla-intro .linea-1 {
+            font-size: 0.85em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: normal;
+            animation: subeYaparece 0.6s ease 0.3s forwards;
+        }
+
+        #pantalla-intro .linea-2 {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 8px 0;
+            animation: subeYaparece 0.6s ease 0.8s forwards;
+        }
+
+        #pantalla-intro .linea-3 {
+            font-size: 1.05em;
+            font-weight: bold;
+            animation: subeYaparece 0.6s ease 1.3s forwards;
+        }
+
+        #pantalla-intro .linea-4 {
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #ffe4ec;
+            margin-top: 10px;
+            animation: subeYaparece 0.6s ease 1.8s forwards;
+        }
+
+        #pantalla-intro .barra {
+            width: 0%;
+            height: 3px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 3px;
+            margin-top: 30px;
+            animation: cargaBarra 2.5s ease 1.5s forwards;
+        }
+
+        @keyframes subeYaparece {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes desvanece {
+            to { opacity: 0; pointer-events: none; }
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50%       { transform: scale(1.15); }
+        }
+
+        @keyframes cargaBarra {
+            to { width: 80%; }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff5f8;
+            color: #333;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #e91e63;
+            color: white;
+            padding: 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-img-wrap {
+            position: relative;
+            height: 260px;
+        }
+
+        .header-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+            display: block;
+            filter: brightness(0.55);
+        }
+
+        .header-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1em;
+            opacity: 0.95;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+        }
+
+        section {
+            padding: 20px 15px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #e91e63;
+            margin: 20px 0 10px;
+            font-size: 1.3em;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+        }
+
+        .alerta {
+            background-color: #ffe4ec;
+            border-left: 5px solid #e91e63;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* ── Imagen de sección ── */
+        .seccion-img {
+            width: 100%;
+            border-radius: 12px;
+            margin: 14px 0;
+            object-fit: cover;
+            max-height: 240px;
+            display: block;
+            box-shadow: 0 4px 14px rgba(233,30,99,0.18);
+        }
+
+        /* Imagen lateral (historia card) */
+        .historia-card {
+            background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+            border: 2px solid #f48fb1;
+            border-radius: 12px;
+            padding: 0;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .historia-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .historia-card-body {
+            padding: 18px 15px;
+        }
+
+        .historia-card .epoca {
+            display: inline-block;
+            background-color: #e91e63;
+            color: white;
+            font-size: 0.78em;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .historia-card h3 {
+            color: #c2185b;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .historia-linea-tiempo {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .historia-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .historia-item .punto {
+            min-width: 36px;
+            height: 36px;
+            background-color: #e91e63;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1em;
+            margin-top: 2px;
+        }
+
+        .historia-item .texto-item p {
+            margin-bottom: 4px;
+        }
+
+        .historia-item .texto-item .año {
+            font-size: 0.8em;
+            color: #e91e63;
+            font-weight: bold;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #f8bbd0;
+            margin: 25px 0;
+        }
+
+        /* Tabla responsive */
+        .tabla-contenedor {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+        }
+
+        table thead {
+            background-color: #e91e63;
+            color: white;
+        }
+
+        table th, table td {
+            border: 1px solid #f8bbd0;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #ffe4ec;
+        }
+
+        table td:first-child {
+            font-weight: bold;
+            color: #c2185b;
+            white-space: nowrap;
+        }
+
+        /* Símbolo del listón */
+        .lazo {
+            background-color: #ffe4ec;
+            border-radius: 10px;
+            padding: 0;
+            margin: 15px 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .lazo img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lazo-body {
+            padding: 15px;
+        }
+
+        .lazo .icono {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+        }
+
+        /* Prevención — grid de imágenes */
+        .prevencion-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .prevencion-grid img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(233,30,99,0.15);
+        }
+
+        /* Terapias — imagen con caption */
+        .img-caption {
+            margin: 14px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(233,30,99,0.18);
+        }
+
+        .img-caption img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .img-caption figcaption {
+            background: #ffe4ec;
+            color: #c2185b;
+            font-size: 0.82em;
+            padding: 6px 12px;
+            font-style: italic;
+        }
+
+        /* ── Factores de riesgo ── */
+        .factores-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .factor-card {
+            background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+            border: 1.5px solid #f48fb1;
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .factor-card .factor-icono {
+            font-size: 1.6em;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .factor-card .factor-texto strong {
+            display: block;
+            color: #c2185b;
+            font-size: 0.92em;
+            margin-bottom: 3px;
+        }
+
+        .factor-card .factor-texto span {
+            font-size: 0.83em;
+            color: #555;
+        }
+
+        /* ── Estudios de detección ── */
+        .deteccion-bloque {
+            background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+            border: 2px solid #e91e63;
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin: 12px 0;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .deteccion-bloque .det-icono {
+            font-size: 2em;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .deteccion-bloque h3 {
+            color: #c2185b;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .deteccion-bloque p {
+            font-size: 0.9em;
+            margin-bottom: 0;
+        }
+
+        .deteccion-bloque .badge {
+            display: inline-block;
+            background: #e91e63;
+            color: white;
+            font-size: 0.75em;
+            font-weight: bold;
+            padding: 2px 9px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+
+        a {
+            color: #e91e63;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #e91e63;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Pantalla de presentación ── -->
+<div id="pantalla-intro">
+    <div class="lazo-grande">🎗️</div>
+    <p class="linea linea-1">Presentado por</p>
+    <p class="linea linea-2">Animación Digital</p>
+    <p class="linea linea-3">y Laboratoristas Clínicos</p>
+    <p class="linea linea-4">CECyTEM Valle de Chalco 1</p>
+    <div class="barra"></div>
+</div>
+
+<!-- ── HEADER con imagen de fondo ── -->
+<header>
+    <div class="header-img-wrap">
+        <img
+            src="https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?w=1200&q=80"
+            alt="Listones rosas de concientización sobre cáncer de mama"
+            onerror="this.src='https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80'"
+        >
+        <div class="header-text">
+            <h1>🎗️ Cáncer de Mama</h1>
+            <p>Información, prevención y detección temprana</p>
+        </div>
+    </div>
+</header>
+
+<section>
+
+    <!-- ── HISTORIA ── -->
+    <h2>El primer caso de cáncer de mama en la historia</h2>
+
+    <div class="historia-card">
+        <img
+            src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&q=80"
+            alt="Ruinas del antiguo Egipto — Asuán"
+            onerror="this.src='https://images.unsplash.com/photo-1553913861-c0fddf2619ee?w=800&q=80'"
+        >
+        <div class="historia-card-body">
+            <span class="epoca">Circa 2200 a.C. — Antiguo Egipto</span>
+            <h3>La mujer de Qubbet el-Hawa</h3>
+            <p>El caso de cáncer de mama más antiguo que se conoce corresponde al esqueleto de una <strong>mujer de entre 30 y 40 años</strong>, perteneciente a la clase dirigente de la antigua ciudad de <strong>Elefantina</strong>, en la región de Asuán, Egipto. Murió alrededor del año <strong>2200 a.C.</strong>, hace más de 4,000 años.</p>
+            <p>Sus restos fueron descubiertos en la necrópolis de <em>Qubbet el-Hawa</em> por investigadores de las universidades españolas de Granada y Jaén, quienes identificaron en sus huesos las marcas características de un cáncer de mama que se había extendido por su cuerpo.</p>
+            <p>Lo más sorprendente del hallazgo fue que las características del tumor son <strong>exactamente las mismas</strong> que las del cáncer de mama actual, lo que demuestra que esta enfermedad ha cambiado muy poco en cuatro milenios.</p>
+        </div>
+    </div>
+
+    <h2>Línea del tiempo histórica</h2>
+
+    <figure class="img-caption">
+        <img
+            src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80"
+            alt="Papiros y documentos históricos médicos"
+        >
+        <figcaption>Documentos históricos como el Papiro Edwin Smith son las primeras fuentes escritas sobre tumores de mama.</figcaption>
+    </figure>
+
+    <div class="historia-linea-tiempo">
+        <div class="historia-item">
+            <div class="punto">🏛️</div>
+            <div class="texto-item">
+                <p class="año">~ 2200 a.C.</p>
+                <p>Primer caso físico comprobado: la mujer de Qubbet el-Hawa, Egipto.</p>
+            </div>
+        </div>
+        <div class="historia-item">
+            <div class="punto">📜</div>
+            <div class="texto-item">
+                <p class="año">~ 1600 a.C.</p>
+                <p>El <strong>Papiro Edwin Smith</strong>, atribuido al médico Imhotep, describe por escrito tumores en la mama y señala que no había tratamiento conocido para ellos. Es el primer documento médico escrito sobre el tema.</p>
+            </div>
+        </div>
+        <div class="historia-item">
+            <div class="punto">🏺</div>
+            <div class="texto-item">
+                <p class="año">~ 400 a.C.</p>
+                <p><strong>Hipócrates</strong> acuñó el término <em>"karkinos"</em> (cangrejo) al observar cómo los vasos sanguíneos rodeaban el tumor igual que las patas de un crustáceo. De ahí viene la palabra "cáncer".</p>
+            </div>
+        </div>
+        <div class="historia-item">
+            <div class="punto">🔬</div>
+            <div class="texto-item">
+                <p class="año">1882 d.C.</p>
+                <p>El cirujano <strong>William Halsted</strong> desarrolló la primera mastectomía radical moderna, revolucionando el tratamiento quirúrgico del cáncer de mama.</p>
+            </div>
+        </div>
+        <div class="historia-item">
+            <div class="punto">💊</div>
+            <div class="texto-item">
+                <p class="año">Siglo XX</p>
+                <p>Con el desarrollo de la quimioterapia, radioterapia y terapias hormonales, las tasas de supervivencia aumentaron considerablemente en todo el mundo.</p>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- ── QUÉ ES EL CÁNCER ── -->
+    <h2>¿Qué es el cáncer de mama?</h2>
+
+    <figure class="img-caption">
+        <img
+            src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&q=80"
+            alt="Médico explicando diagnóstico a paciente"
+            onerror="this.src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80'"
+        >
+        <figcaption>La detección y el diagnóstico tempranos son clave para un tratamiento exitoso.</figcaption>
+    </figure>
+
+    <p>El cáncer de mama es una enfermedad en la que las células de la mama crecen de manera anormal y descontrolada. Puede afectar tanto a mujeres como a hombres, aunque es más frecuente en mujeres. Las células cancerosas suelen originarse en los conductos galactóforos o en los lobulillos que producen leche.</p>
+
+    <div class="alerta">
+        <strong>Dato importante:</strong> La detección temprana aumenta significativamente las posibilidades de tratamiento exitoso.
+    </div>
+
+    <hr>
+
+    <!-- ── FACTORES DE RIESGO ── -->
+    <h2>Factores que propician el cáncer de mama</h2>
+
+    <p>Conocer los factores de riesgo permite tomar decisiones informadas y reforzar las medidas preventivas. Algunos no son modificables, pero otros sí pueden controlarse con hábitos saludables.</p>
+
+    <div class="factores-grid">
+        <div class="factor-card">
+            <div class="factor-icono">🧬</div>
+            <div class="factor-texto">
+                <strong>Antecedentes familiares</strong>
+                <span>Tener madre, hermana o hija con cáncer de mama aumenta el riesgo. Los genes BRCA1 y BRCA2 son los más asociados.</span>
+            </div>
+        </div>
+        <div class="factor-card">
+            <div class="factor-icono">🎂</div>
+            <div class="factor-texto">
+                <strong>Edad avanzada</strong>
+                <span>El riesgo aumenta con la edad, especialmente después de los 40 años. La mayoría de los casos se diagnostican a partir de los 50.</span>
+            </div>
+        </div>
+        <div class="factor-card">
+            <div class="factor-icono">🩺</div>
+            <div class="factor-texto">
+                <strong>Antecedentes personales</strong>
+                <span>Haber tenido cáncer de mama previamente o ciertas lesiones benignas (hiperplasia atípica) eleva el riesgo.</span>
+            </div>
+        </div>
+        <div class="factor-card">
+            <div class="factor-icono">⚗️</div>
+            <div class="factor-texto">
+                <strong>Exposición hormonal</strong>
+                <span>Menstruación antes de los 12 años, menopausia tardía o uso prolongado de terapias hormonales aumentan la exposición al estrógeno.</span>
+            </div>
+        </div>
+        <div class="factor-card">
+            <div class="factor-icono">🍷</div>
+            <div class="factor-texto">
+                <strong>Consumo de alcohol</strong>
+                <span>El alcohol incrementa los niveles de estrógeno. Incluso el consumo moderado puede elevar el riesgo.</span>
+            </div>
+        </div>
+        <div class="factor-card">
+            <div class="factor-icono">🚬</div>
+            <div class="factor-texto">
+                <strong>Tabaquismo</strong>
+                <span>Las sustancias tóxicas del tabaco pueden dañar el ADN celular y favorecer el desarrollo de tumores.</span>
+            </div>
+        </div>
+        <div class="factor-card">
+            <div class="factor-icono">⚖️</div>
+            <div class="factor-texto">
+                <strong>Sobrepeso y obesidad</strong>
+                <span>El tejido graso produce estrógeno extra. El exceso de peso, especialmente en la menopausia, aumenta el riesgo.</span>
+            </div>
+        </div>
+        <div class="factor-card">
+          <div class="factor-icono">⚖️</div>
+            <div class="factor-texto">
+                <strong>Sobrepeso y obesidad</strong>
+                <span>El tejido graso produce estrógeno extra. El exceso de peso, especialmente en la menopausia, aumenta el riesgo.</span>
+            </div>
+        </div>
+        <div class="factor-card">
+            <div class="factor-icono">🛋️</div>
+            <div class="factor-texto">
+                <strong>Sedentarismo</strong>
+                <span>La inactividad física favorece la obesidad y los desequilibrios hormonales que propician el cáncer.</span>
+            </div>
+        </div>
+        <div class="factor-card">
+            <div class="factor-icono">👶</div>
+            <div class="factor-texto">
+                <strong>No haber tenido hijos o lactancia corta</strong>
+                <span>La lactancia materna prolongada reduce el riesgo. No haber amamantado o no haber tenido embarazos puede incrementarlo.</span>
+            </div>
+        </div>
+        <div class="factor-card">
+            <div class="factor-icono">☢️</div>
+            <div class="factor-texto">
+                <strong>Exposición a radiación</strong>
+                <span>Haber recibido radioterapia en el pecho durante la infancia o juventud eleva el riesgo de cáncer de mama en la edad adulta.</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="alerta">
+        <strong>Recuerda:</strong> Tener uno o varios factores de riesgo no significa que la enfermedad se vaya a desarrollar. Sin embargo, conocerlos te ayuda a actuar con mayor prevención y a no faltar a tus revisiones periódicas.
+    </div>
+
+    <hr>
+
+    <!-- ── PREVENCIÓN ── -->
+    <h2>Medidas de prevención</h2>
+
+    <div class="prevencion-grid">
+        <img
+            src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600&q=80"
+            alt="Autoexploración mamaria"
+            title="Autoexploración mensual"
+        >
+        <img
+            src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80"
+            alt="Alimentación saludable y frutas"
+            title="Alimentación saludable"
+        >
+        <img
+            src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80"
+            alt="Actividad física y ejercicio"
+            title="Actividad física regular"
+        >
+        <img
+            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80"
+            alt="Consulta médica preventiva"
+            title="Revisiones médicas periódicas"
+        >
+    </div>
+
+    <ul>
+        <li>Realizar autoexploraciones mamarias mensuales.</li>
+        <li>Acudir a revisiones médicas periódicas.</li>
+        <li>Mantener una alimentación saludable y actividad física regular.</li>
+        <li>Evitar el consumo excesivo de alcohol y tabaco.</li>
+    </ul>
+
+    <!-- ── ESTUDIOS DE DETECCIÓN ── -->
+    <h2>Estudios de detección recomendados</h2>
+
+    <div class="deteccion-bloque">
+        <div class="det-icono">🩻</div>
+        <div>
+            <span class="badge">A partir de los 40 años · Una vez al año</span>
+            <h3>Mastografía (Mamografía)</h3>
+            <p>Estudio de rayos X de baja dosis que permite detectar tumores pequeños que aún no se pueden palpar, antes de que causen síntomas. Es la herramienta más efectiva para la detección temprana del cáncer de mama. Se recomienda realizarla <strong>anualmente a partir de los 40 años</strong>, o antes si se tienen factores de riesgo elevados.</p>
+        </div>
+    </div>
+
+    <div class="deteccion-bloque">
+        <div class="det-icono">🔊</div>
+        <div>
+            <span class="badge">Complementario · Según indicación médica</span>
+            <h3>Ultrasonido Mamario (Ecografía)</h3>
+            <p>Utiliza ondas sonoras para generar imágenes del tejido mamario. Es especialmente útil en mujeres con tejido mamario denso, donde la mastografía puede tener menor sensibilidad. También se utiliza para distinguir entre quistes benignos y masas sólidas, y para guiar biopsias. Su uso es <strong>complementario a la mastografía</strong>, según la indicación del médico.</p>
+        </div>
+    </div>
+
+    <div class="alerta">
+        <strong>No esperes a tener síntomas:</strong> Ambos estudios son indoloros y pueden salvar tu vida. Agenda tu mastografía anual y consulta a tu médico si eres candidata al ultrasonido mamario.
+    </div>
+
+    <hr>
+
+    <!-- ── MES DE SENSIBILIZACIÓN ── -->
+    <h2>🎀 Mes de Sensibilización (Octubre)</h2>
+
+    <div class="lazo">
+        <img
+            src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=800&q=80"
+            alt="Listones rosas símbolo del mes de sensibilización"
+            onerror="this.src='https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?w=800&q=80'"
+        >
+        <div class="lazo-body">
+            <div class="icono">🎗️</div>
+            <p><strong>Cada octubre</strong> se celebra en todo el mundo el Mes de Sensibilización del Cáncer de Mama, aumentando la atención y el apoyo prestados a la concientización, detección temprana, tratamiento y cuidados paliativos.</p>
+        </div>
+    </div>
+
+    <p>Durante este mes se invita a portar un listón o moño rosa, símbolo internacional de compromiso para crear conciencia sobre el cáncer de mama y mostrar apoyo moral a las mujeres con esta enfermedad.</p>
+
+    <p>El primer listón rosa fue utilizado en el otoño de <strong>1991</strong>, cuando la Fundación Susan G. Komen los obsequió a los participantes de una carrera en la ciudad de Nueva York, en alusión a los sobrevivientes del cáncer de mama.</p>
+
+    <p>A partir de dicho evento se utiliza el símbolo color rosa, que hace referencia a lo femenino y se deriva del listón rojo relacionado con la concientización del SIDA.</p>
+
+    <hr>
+<!-- ── TRATAMIENTOS ── -->
+    <h2>¿Qué tipos de tratamiento existen?</h2>
+
+    <figure class="img-caption">
+        <img
+            src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80"
+            alt="Equipo médico en hospital oncológico"
+            onerror="this.src='https://images.unsplash.com/photo-1631815587646-b85a1bb027e1?w=800&q=80'"
+        >
+        <figcaption>Los tratamientos modernos combinan cirugía, radioterapia, quimioterapia y terapias dirigidas.</figcaption>
+    </figure>
+
+    <div class="tabla-contenedor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tratamiento</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Radioterapia</td>
+                    <td>Tratamiento con rayos o partículas de alta energía que destruyen las células cancerosas.</td>
+                </tr>
+                <tr>
+                    <td>Quimioterapia</td>
+                    <td>Tratamiento con medicamentos contra el cáncer que se puede administrar por vía intravenosa o por vía oral.</td>
+                </tr>
+                <tr>
+                    <td>Paliativo</td>
+                    <td>Tiene la finalidad de aliviar los síntomas de los pacientes en los cuales no se espera que cure la enfermedad, o que existe una respuesta parcial al tratamiento.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>Los tratamientos pueden clasificarse en grupos con base en su funcionamiento.</p>
+
+    <h2>Terapia Local o Sistémica</h2>
+
+    <figure class="img-caption">
+        <img
+            src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=800&q=80"
+            alt="Radioterapia — equipo de radiación médica"
+            onerror="this.src='https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80'"
+        >
+        <figcaption>La radioterapia es un ejemplo de terapia local dirigida al tejido afectado.</figcaption>
+    </figure>
+
+</section>
+
+<footer>
+    <p>🎗️ CECyTEM Valle de Chalco 1 — Animación Digital y Laboratoristas Clínicos</p>
+    <p style="margin-top:6px; font-size:0.85em; opacity:0.85;">La información contenida en esta página es de carácter educativo. Consulta siempre a tu médico.</p>
+</footer>
+
+</body>
+</html>
+
